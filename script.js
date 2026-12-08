@@ -1,410 +1,385 @@
-// script.js
+/* Nelavista Summer Tech Bootcamp 2026 */
 
-// ==========================================
-// CONFIGURATION - Links
-// ==========================================
-const WHATSAPP_INVITE_LINK = "https://chat.whatsapp.com/GhOve0pYW6IJCA1s8U97cz?mode=gi_t";
+/* ------------------------------------------------------------------
+   Links. Change them here and every button on the page follows.
+   ------------------------------------------------------------------ */
+const LINKS = {
+  community: "https://chat.whatsapp.com/GhOve0pYW6IJCA1s8U97cz?mode=gi_t",
+  speaker:
+    "https://wa.me/2347087896654?text=" +
+    encodeURIComponent(
+      "Hello! I would love to speak at Nelavista Summer Tech Bootcamp 2026. I'd like to learn more about the opportunity."
+    ),
+};
 
-// Speaker application: direct message to your personal WhatsApp
-const SPEAKER_WHATSAPP_NUMBER = "+2347087896654";
-const SPEAKER_PREWRITTEN_MESSAGE = encodeURIComponent(
-  "Hello! I would love to speak at Nelavista Summer Tech Bootcamp 2026. I'd like to learn more about the opportunity."
-);
-const SPEAKER_REGISTRATION_LINK = `https://wa.me/${SPEAKER_WHATSAPP_NUMBER.replace(/\+/g, '')}?text=${SPEAKER_PREWRITTEN_MESSAGE}`;
+/* ------------------------------------------------------------------
+   2026 in numbers.
+   Speakers, countries and sessions are counted from the data below.
+   Add real reach figures here ONLY if you can back them up (WhatsApp
+   group count, registration form, attendance logs). Anything left as
+   null is not shown on the page.
+   ------------------------------------------------------------------ */
+const REACH = [
+  { label: "students registered", value: null },   // e.g. "312"
+  { label: "universities represented", value: null },
+  { label: "peak live attendance", value: null },
+];
 
-// Countdown target: July 17, 2026 20:00 WAT (UTC+1)
-const COUNTDOWN_TARGET = new Date("2026-07-17T19:00:00Z").getTime();
+/* Event window: 17 July 2026, 8:00 PM WAT to 23 July 2026, 10:00 PM WAT */
+const EVENT_START = new Date("2026-07-17T20:00:00+01:00");
+const EVENT_END = new Date("2026-07-23T22:00:00+01:00");
 
-// ==========================================
-// CONFIRMED SPEAKERS DATA
-// Images: assets/images/speakers/
-// ==========================================
+/* ------------------------------------------------------------------
+   Speakers. Set image to null if there is no photo yet: the card
+   then shows initials instead of a broken image.
+   focus = CSS object-position for the crop (optional).
+   ------------------------------------------------------------------ */
 const speakers = [
   {
     name: "Ernest Gavor",
-    role: "Edtech Ecosystem Strategist",
-    company: "AEE & Africa Pavilion @ Bett",
-    country: "Ghana 🇬🇭",
-    topic: "Africa Education Innovation",
-    expertise: "AI Maturity Consulting, Policy Advisory, Investment Facilitation, Angel Investor, Entrepreneurs Coach",
-    linkedin: "https://www.linkedin.com/in/ernestgavor?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app",
-    image: "assets/images/speakers/speaker-ernest-gavor.jpg"
+    role: "Edtech ecosystem strategist",
+    org: "AEE & Africa Pavilion @ Bett",
+    country: "Ghana",
+    topic: "Education innovation in Africa",
+    linkedin: "https://www.linkedin.com/in/ernestgavor",
+    image: "assets/images/speakers/speaker-ernest-gavor.jpg",
   },
   {
     name: "Vivek Gupta",
-    role: "Founder | AI Learning Ecosystem Builder",
-    company: "India's 1st Immersive AI Learning Platform",
-    country: "India 🇮🇳",
-    topic: "Building Immersive AI Learning Ecosystems",
-    expertise: "Open for Strategic Investment & Partnerships",
-    linkedin: "https://www.linkedin.com/in/thevivekguptavg?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app",
-    image: "assets/images/speakers/speaker-vivek-gupta.jpg"
-  },
-  {
-    name: "Victor Ani-laju",
-    role: "Founder, ePay | Author, HELP",
-    company: "Victor University",
-    country: "Nigeria 🇳🇬",
-    topic: "Entrepreneurship & Building from Scratch",
-    expertise: "President, Victor University | Author | Fintech Founder",
-    linkedin: "https://www.linkedin.com/in/victoranilaju?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app",
-    image: "assets/images/speakers/speaker-victor-anilaju.jpg"
+    role: "Founder, immersive AI learning platform",
+    org: null,
+    country: "India",
+    topic: "Building immersive AI learning ecosystems",
+    linkedin: "https://www.linkedin.com/in/thevivekguptavg",
+    image: "assets/images/speakers/speaker-vivek-gupta.jpg",
   },
   {
     name: "Durojaiye Yusuf O.",
-    role: "ESG | hPBP-AI Lead Researcher",
-    company: "TENANCY AI",
-    country: "Nigeria 🇳🇬",
-    topic: "AI Research & Sustainability",
-    expertise: "Co-founder, AI Lead Researcher",
-    linkedin: "https://www.linkedin.com/in/the-durojaiye?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app",
-    image: "assets/images/speakers/speaker-durojaiye-yusuf.jpg"
+    role: "Co-founder & AI lead researcher",
+    org: "Tenancy AI",
+    country: "Nigeria",
+    topic: "AI research and sustainability (ESG)",
+    linkedin: "https://www.linkedin.com/in/the-durojaiye",
+    image: "assets/images/speakers/speaker-durojaiye-yusuf.jpg",
+    focus: "50% 15%",
   },
   {
     name: "Epaphras Adelabi",
-    role: "Entrepreneur | Lecturer in Business",
-    company: "SaaS & EdTech Ventures",
-    country: "United Kingdom 🇬🇧",
-    topic: "Product Design & Business Strategy",
-    expertise: "Product Owner, Business Analyst, Brand Consultant, Global Talent",
-    linkedin: "https://www.linkedin.com/in/epaphrasadelabi?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app",
-    image: "assets/images/speakers/speaker-epaphras-adelabi.jpg"
+    role: "Entrepreneur · Lecturer in Business",
+    org: "SaaS and edtech ventures",
+    country: "United Kingdom",
+    topic: "Product design and business strategy",
+    linkedin: "https://www.linkedin.com/in/epaphrasadelabi",
+    image: "assets/images/speakers/speaker-epaphras-adelabi.jpg",
   },
   {
     name: "Shoyombo (Olanrewaju) Moshood",
-    role: "Mastercard Foundation Scholar",
-    company: "Data Science & AI Professional",
-    country: "Nigeria 🇳🇬",
-    topic: "Data Science & AI Applications",
-    expertise: "Mathematician, Data Scientist, AI Professional, Web App Developer",
-    linkedin: "https://www.linkedin.com/in/shoyombo-moshood-582003126?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app",
-    image: "assets/images/speakers/speaker-sholoyombo-moshood.jpg"
+    role: "Data scientist & AI professional",
+    org: "Mastercard Foundation Scholar",
+    country: "Nigeria",
+    topic: "Data science and AI in practice",
+    linkedin: "https://www.linkedin.com/in/shoyombo-moshood-582003126",
+    image: "assets/images/speakers/speaker-sholoyombo-moshood.jpg",
   },
   {
     name: "Sultanat (Erinlola) Bashir",
-    role: "Frontend Developer | Founder of HerDeen",
-    company: "Girls Tech Unilorin",
-    country: "Nigeria 🇳🇬",
-    topic: "Building for Social Impact with React & Next.js",
-    expertise: "Chapter Lead Girls Tech Unilorin | Social Impact Builder",
-    linkedin: "https://www.linkedin.com/in/sultanat-bashir-018314328?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app",
-    image: "assets/images/speakers/speaker-sultanat-bashir.jpg"
-  }
+    role: "Frontend developer · Founder, HerDeen",
+    org: "Chapter Lead, Girls Tech Unilorin",
+    country: "Nigeria",
+    topic: "Building for social impact with React and Next.js",
+    linkedin: "https://www.linkedin.com/in/sultanat-bashir-018314328",
+    image: "assets/images/speakers/speaker-sultanat-bashir.jpg",
+    focus: "72% 40%",
+  },
+  {
+    name: "Victor Ani-laju",
+    role: "Founder, ePay · Author, HELP",
+    org: "President, Victor University",
+    country: "Nigeria",
+    topic: "Entrepreneurship and building from scratch",
+    linkedin: "https://www.linkedin.com/in/victoranilaju",
+    image: null, // photo not supplied yet (expected: assets/images/speakers/speaker-victor-anilaju.jpg)
+  },
 ];
 
-// ==========================================
-// HOSTS DATA
-// Images: assets/images/hosts/
-// ==========================================
 const hosts = [
   {
     name: "Abdul Afeez (Adewale) Tella",
-    role: "Founder at Nelavista",
-    bio: "Building a student education platform for Nigerian universities.",
-    badge: "Host",
-    linkedin: "https://www.linkedin.com/in/abdul-afeez-tella-745aa03aa?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app",
-    image: "assets/images/hosts/host-abdul-afeez-tella.jpg"
+    short: "Abdul Afeez Tella",
+    role: "Founder, Nelavista",
+    bio: "Abdul Afeez runs Nelavista, a student education platform for Nigerian universities, and put this bootcamp together so students could hear directly from people already working in tech.",
+    linkedin: "https://www.linkedin.com/in/abdul-afeez-tella-745aa03aa",
+    image: "assets/images/hosts/host-abdul-afeez-tella.jpg",
   },
   {
     name: "Onovwiome (Tobiloba) Honourable Onome",
-    role: "AI Generalist & Creativity Coach",
-    bio: "Social Media Manager | AI Consultant | Student Leader | Advocate",
-    badge: "Host",
-    linkedin: "https://www.linkedin.com/in/onovwiome-honourable-onome-3a28282b3?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app",
-    image: "assets/images/hosts/host-onovwiome-tobiloba.jpg"
-  }
+    short: "Onovwiome Tobiloba",
+    role: "AI generalist & creativity coach",
+    bio: "Tobiloba works across AI consulting and social media management, and is active in student leadership. Co-hosting the week.",
+    linkedin: "https://www.linkedin.com/in/onovwiome-honourable-onome-3a28282b3",
+    image: "assets/images/hosts/host-onovwiome-tobiloba.jpg",
+  },
 ];
 
-// ==========================================
-// PARTICLE SYSTEM
-// ==========================================
-function initParticles() {
-  const canvas = document.getElementById('particleCanvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  
-  let width, height;
-  const particles = [];
-  const PARTICLE_COUNT = 60;
-  
-  function resize() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-  }
-  window.addEventListener('resize', resize);
-  resize();
-  
-  class Particle {
-    constructor() {
-      this.reset();
-    }
-    reset() {
-      this.x = Math.random() * width;
-      this.y = Math.random() * height;
-      this.size = Math.random() * 1.8 + 0.4;
-      this.speedX = (Math.random() - 0.5) * 0.3;
-      this.speedY = (Math.random() - 0.5) * 0.3;
-      this.opacity = Math.random() * 0.4 + 0.08;
-    }
-    update() {
-      this.x += this.speedX;
-      this.y += this.speedY;
-      
-      if (this.x < 0 || this.x > width) this.speedX *= -1;
-      if (this.y < 0 || this.y > height) this.speedY *= -1;
-    }
-    draw() {
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(150, 170, 255, ${this.opacity})`;
-      ctx.fill();
-    }
-  }
-  
-  for (let i = 0; i < PARTICLE_COUNT; i++) {
-    particles.push(new Particle());
-  }
-  
-  function drawLines() {
-    for (let i = 0; i < particles.length; i++) {
-      for (let j = i + 1; j < particles.length; j++) {
-        const dx = particles[i].x - particles[j].x;
-        const dy = particles[i].y - particles[j].y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 100) {
-          ctx.beginPath();
-          ctx.moveTo(particles[i].x, particles[i].y);
-          ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.strokeStyle = `rgba(130, 155, 255, ${0.04 * (1 - dist / 100)})`;
-          ctx.lineWidth = 0.4;
-          ctx.stroke();
-        }
-      }
-    }
-  }
-  
-  function animate() {
-    ctx.clearRect(0, 0, width, height);
-    
-    particles.forEach(p => {
-      p.update();
-      p.draw();
-    });
-    drawLines();
-    
-    requestAnimationFrame(animate);
-  }
-  
-  animate();
+/* ------------------------------------------------------------------
+   Helpers
+   ------------------------------------------------------------------ */
+const escapeHTML = (str) =>
+  String(str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+const initials = (name) =>
+  name
+    .replace(/\(.*?\)/g, "")
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0].toUpperCase())
+    .join("");
+
+function photoHTML(person, alt) {
+  const fallback = `<div class="photo-fallback" role="img" aria-label="${escapeHTML(person.name)} (photo not available)">${initials(person.name)}</div>`;
+  if (!person.image) return fallback;
+  const style = person.focus ? ` style="object-position:${escapeHTML(person.focus)}"` : "";
+  return `<img src="${escapeHTML(person.image)}" alt="${escapeHTML(alt)}" loading="lazy" decoding="async"${style} data-fallback="${initials(person.name)}">`;
 }
 
-// ==========================================
-// COUNTDOWN TIMER
-// ==========================================
-function updateCountdown() {
-  const now = Date.now();
-  const distance = COUNTDOWN_TARGET - now;
-  
-  const elements = {
-    days: document.getElementById('days'),
-    hours: document.getElementById('hours'),
-    minutes: document.getElementById('minutes'),
-    seconds: document.getElementById('seconds')
-  };
-  
-  if (!elements.days) return;
-  
-  if (distance < 0) {
-    Object.values(elements).forEach(el => el.textContent = '00');
-    return;
-  }
-  
-  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-  
-  elements.days.textContent = String(days).padStart(2, '0');
-  elements.hours.textContent = String(hours).padStart(2, '0');
-  elements.minutes.textContent = String(minutes).padStart(2, '0');
-  elements.seconds.textContent = String(seconds).padStart(2, '0');
+/* Swap any image that fails to load for an initials block */
+function handleBrokenImages(root) {
+  root.querySelectorAll("img[data-fallback]").forEach((img) => {
+    const swap = () => {
+      const div = document.createElement("div");
+      div.className = "photo-fallback";
+      div.setAttribute("role", "img");
+      div.setAttribute("aria-label", img.alt);
+      div.textContent = img.dataset.fallback;
+      img.replaceWith(div);
+    };
+    if (img.complete && img.naturalWidth === 0) swap();
+    else img.addEventListener("error", swap, { once: true });
+  });
 }
 
-// ==========================================
-// RENDER SPEAKERS
-// ==========================================
+/* ------------------------------------------------------------------
+   Rendering
+   ------------------------------------------------------------------ */
 function renderSpeakers() {
-  const grid = document.getElementById('speakerGrid');
-  if (!grid) return;
-  
-  grid.innerHTML = speakers.map(s => `
-    <div class="speaker-card">
-      <div class="speaker-photo">
-        <img 
-          src="${s.image}" 
-          alt="Photo of ${s.name}" 
-          loading="lazy"
-          onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\\'speaker-photo-placeholder\\'>👤</span>';"
-        >
-      </div>
-      <h3 class="speaker-name">${s.name}</h3>
-      <p class="speaker-role">${s.role}</p>
-      <p class="speaker-country">${s.country}</p>
-      <span class="speaker-topic">${s.topic}</span>
-      <p class="speaker-expertise">${s.expertise}</p>
-      <a href="${s.linkedin}" class="linkedin-link" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-    </div>
-  `).join('');
+  const list = document.getElementById("speakerList");
+  if (!list) return;
+
+  list.innerHTML = speakers
+    .map(
+      (s) => `
+    <li class="speaker">
+      <div class="speaker-photo">${photoHTML(s, `${s.name}, ${s.role}`)}</div>
+      <h3 class="speaker-name">${escapeHTML(s.name)}</h3>
+      <p class="speaker-role">${escapeHTML(s.role)}</p>
+      ${s.org ? `<p class="speaker-org">${escapeHTML(s.org)}</p>` : ""}
+      <p class="speaker-topic"><span>Topic</span>${escapeHTML(s.topic)}</p>
+      <p class="speaker-meta">
+        <span>${escapeHTML(s.country)}</span>
+        <a class="text-link" href="${escapeHTML(s.linkedin)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHTML(s.name)} on LinkedIn">LinkedIn</a>
+      </p>
+    </li>`
+    )
+    .join("");
+
+  handleBrokenImages(list);
 }
 
-// ==========================================
-// RENDER HOSTS
-// ==========================================
+function renderHeroFaces() {
+  const grid = document.getElementById("heroFaces");
+  const caption = document.getElementById("heroFacesCaption");
+  if (!grid) return;
+
+  const withPhotos = speakers.filter((s) => s.image).slice(0, 6);
+  grid.innerHTML = withPhotos
+    .map((s) => {
+      const style = s.focus ? ` style="object-position:${escapeHTML(s.focus)}"` : "";
+      return `<img src="${escapeHTML(s.image)}" alt="${escapeHTML(s.name)}" width="300" height="375" decoding="async"${style}>`;
+    })
+    .join("");
+
+  // Hide any face that fails to load rather than leaving a gap with an icon
+  grid.querySelectorAll("img").forEach((img) => img.addEventListener("error", () => img.remove(), { once: true }));
+
+  if (caption) {
+    const names = withPhotos.slice(0, 3).map((s) => s.name.replace(/\s*\(.*?\)/g, ""));
+    const others = speakers.length - names.length;
+    caption.innerHTML = `With ${escapeHTML(names.join(", "))} and ${others} others. <a href="#speakers">See all speakers</a>`;
+  }
+}
+
 function renderHosts() {
-  const grid = document.getElementById('hostGrid');
-  if (!grid) return;
-  
-  grid.innerHTML = hosts.map(h => `
-    <div class="host-card">
-      <span class="host-badge">${h.badge}</span>
-      <div class="host-photo">
-        <img 
-          src="${h.image}" 
-          alt="Photo of ${h.name}" 
-          loading="lazy"
-          onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\\'host-photo-placeholder\\'>👑</span>';"
-        >
-      </div>
-      <h3 class="host-name">${h.name}</h3>
-      <p class="host-role">${h.role}</p>
-      <p class="host-bio">${h.bio}</p>
-      <a href="${h.linkedin}" class="host-linkedin" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-    </div>
-  `).join('');
+  const list = document.getElementById("hostList");
+  if (list) {
+    list.innerHTML = hosts
+      .map(
+        (h) => `
+      <article class="host">
+        <div class="host-photo">${photoHTML(h, h.name)}</div>
+        <div>
+          <h3 class="host-name">${escapeHTML(h.name)}</h3>
+          <p class="host-role">${escapeHTML(h.role)}</p>
+          <p class="host-bio">${escapeHTML(h.bio)}</p>
+          <a class="text-link" href="${escapeHTML(h.linkedin)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHTML(h.short)} on LinkedIn">LinkedIn</a>
+        </div>
+      </article>`
+      )
+      .join("");
+    handleBrokenImages(list);
+  }
+
+  const footer = document.getElementById("footerHosts");
+  if (footer) {
+    footer.innerHTML = hosts
+      .map((h) => `<li><a href="${escapeHTML(h.linkedin)}" target="_blank" rel="noopener noreferrer">${escapeHTML(h.short)} on LinkedIn</a></li>`)
+      .join("");
+  }
 }
 
-// ==========================================
-// FAQ ACCORDION
-// ==========================================
+function renderNumbers() {
+  const countries = new Set(speakers.map((s) => s.country)).size;
+  const days = document.querySelectorAll(".programme .day").length;
+
+  // Keep the hero fact in step with the speaker list
+  const heroFact = document.querySelector('[data-fact="speakers"]');
+  if (heroFact) heroFact.textContent = `${speakers.length}, from ${countries} countries`;
+
+  const el = document.getElementById("editionNumbers");
+  if (!el) return;
+  const items = [
+    ...REACH.filter((r) => r.value),
+    { label: "live evening sessions", value: days },
+    { label: "speakers", value: speakers.length },
+    { label: "countries speakers joined from", value: countries },
+  ];
+  el.innerHTML = items
+    .slice(0, 4)
+    .map((n) => `<div><dt>${escapeHTML(n.label)}</dt><dd>${escapeHTML(n.value)}</dd></div>`)
+    .join("");
+}
+
+/* ------------------------------------------------------------------
+   Event status: honest about whether the event is upcoming, live or over
+   ------------------------------------------------------------------ */
+function watDateString(date) {
+  // YYYY-MM-DD in West Africa Time (UTC+1, no DST)
+  return new Date(date.getTime() + 60 * 60 * 1000).toISOString().slice(0, 10);
+}
+
+function updateEventStatus() {
+  const el = document.getElementById("eventStatus");
+  const now = new Date();
+  let state, text;
+
+  if (now < EVENT_START) {
+    const days = Math.ceil((EVENT_START - now) / 86400000);
+    state = "upcoming";
+    text =
+      days <= 1
+        ? "Starts tonight at 8:00 PM WAT"
+        : `Starts Friday 17 July, 8:00 PM WAT · ${days} days to go`;
+  } else if (now <= EVENT_END) {
+    const today = watDateString(now);
+    const row = document.querySelector(`.day[data-date="${today}"]`);
+    state = "live";
+    text = row
+      ? `Happening this week · ${row.querySelector(".day-num").textContent}: ${row.querySelector("h3").textContent}`
+      : "Happening this week";
+    if (row) row.classList.add("is-today");
+  } else {
+    state = "past";
+    text = "The 2026 edition ran 17–23 July. The next one will be announced in the community first.";
+  }
+
+  if (el) {
+    el.dataset.state = state;
+    el.textContent = text;
+    el.hidden = false;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Links, navigation, FAQ, reveal
+   ------------------------------------------------------------------ */
+function applyLinks() {
+  document.querySelectorAll("[data-link]").forEach((a) => {
+    const href = LINKS[a.dataset.link];
+    if (href) a.href = href;
+  });
+}
+
+function setupHeader() {
+  const header = document.querySelector(".site-header");
+  const toggle = document.querySelector(".menu-toggle");
+  const nav = document.getElementById("siteNav");
+  if (!header || !toggle || !nav) return;
+
+  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  const setOpen = (open) => {
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.querySelector(".menu-toggle-label").textContent = open ? "Close" : "Menu";
+    nav.classList.toggle("is-open", open);
+  };
+
+  toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+  nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("is-open")) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  window.matchMedia("(min-width: 861px)").addEventListener("change", (e) => e.matches && setOpen(false));
+}
+
 function setupFAQ() {
-  document.querySelectorAll('.faq-question').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const item = btn.closest('.faq-item');
-      const isActive = item.classList.contains('active');
-      
-      document.querySelectorAll('.faq-item.active').forEach(el => {
-        if (el !== item) el.classList.remove('active');
-      });
-      
-      item.classList.toggle('active');
+  document.querySelectorAll(".faq-q").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const item = btn.closest(".faq-item");
+      const open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!open));
+      item.classList.toggle("is-open", !open);
     });
   });
 }
 
-// ==========================================
-// SCROLL REVEAL ANIMATION
-// ==========================================
-function setupScrollReveal() {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = '1';
-        entry.target.style.transform = 'translateY(0)';
-      }
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-  
-  document.querySelectorAll('.about-card, .attend-card, .timeline-card, .speaker-card, .host-card, .apply-step, .gallery-item, .testimonial-card, .faq-item').forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(20px)';
-    el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+function setupReveal() {
+  if (!("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const targets = document.querySelectorAll(".section-head, .split-body, .programme, .speakers, .hosts");
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+  );
+
+  targets.forEach((el) => {
+    // Don't hide anything already on screen at load
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    el.classList.add("reveal");
     observer.observe(el);
   });
 }
 
-// ==========================================
-// MOBILE MENU TOGGLE
-// ==========================================
-function setupMobileMenu() {
-  const btn = document.querySelector('.mobile-menu-btn');
-  const nav = document.querySelector('.nav-links');
-  if (!btn || !nav) return;
-  
-  btn.addEventListener('click', () => {
-    const expanded = btn.getAttribute('aria-expanded') === 'true';
-    btn.setAttribute('aria-expanded', !expanded);
-    nav.style.display = expanded ? 'none' : 'flex';
-    nav.style.flexDirection = 'column';
-    nav.style.position = 'absolute';
-    nav.style.top = '100%';
-    nav.style.left = '0';
-    nav.style.right = '0';
-    nav.style.background = 'rgba(8, 8, 22, 0.96)';
-    nav.style.backdropFilter = 'blur(20px)';
-    nav.style.padding = '1.5rem';
-    nav.style.borderBottom = '1px solid rgba(255,255,255,0.06)';
-    nav.style.borderRadius = '0 0 1.5rem 1.5rem';
-    nav.style.zIndex = '99';
-  });
-}
-
-// ==========================================
-// BUTTON HANDLERS
-// ==========================================
-function setupButtons() {
-  const speakerLink = SPEAKER_REGISTRATION_LINK;
-  const whatsappLink = WHATSAPP_INVITE_LINK;
-  
-  const buttonMap = [
-    { id: 'joinBootcampBtn', link: whatsappLink },
-    { id: 'becomeSpeakerBtn', link: speakerLink },
-    { id: 'becomeSpeakerSecondary', link: speakerLink },
-    { id: 'joinWhatsAppBtn', link: whatsappLink },
-    { id: 'footerJoinBtn', link: whatsappLink },
-  ];
-  
-  buttonMap.forEach(({ id, link }) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.addEventListener('click', (e) => {
-        e.preventDefault();
-        window.open(link, '_blank');
-      });
-    }
-  });
-}
-
-// ==========================================
-// INITIALIZE EVERYTHING
-// ==========================================
-document.addEventListener('DOMContentLoaded', () => {
-  initParticles();
+document.addEventListener("DOMContentLoaded", () => {
+  applyLinks();
+  renderHeroFaces();
   renderSpeakers();
   renderHosts();
+  renderNumbers();
+  updateEventStatus();
+  setupHeader();
   setupFAQ();
-  setupScrollReveal();
-  setupMobileMenu();
-  setupButtons();
-  
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
-  
-  // Smooth scroll for anchor links
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-      const href = this.getAttribute('href');
-      if (href === '#') return;
-      const target = document.querySelector(href);
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        const nav = document.querySelector('.nav-links');
-        const menuBtn = document.querySelector('.mobile-menu-btn');
-        if (nav && nav.style.display === 'flex') {
-          nav.style.display = 'none';
-          if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
-        }
-      }
-    });
-  });
+  setupReveal();
 });
